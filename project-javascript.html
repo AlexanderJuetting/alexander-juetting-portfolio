@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Light Switch | Alexander Jütting</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            ALEXANDER JÜTTING
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="work.html" class="active">WORK</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="skills.html">SKILLS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <main class="project-page">
+
+        <!-- back -->
+        <a href="work.html" class="back-link">
+            ← Back to Work
+        </a>
+
+
+        <!-- project title -->
+        <section class="project-title">
+
+            <p class="eyebrow">
+                JavaScript
+            </p>
+
+            <h1>
+                Light<br>
+                Switch
+            </h1>
+
+            <p>
+                WA10 · Exercise 4 · Web Applications · 2026
+            </p>
+
+        </section>
+
+
+        <!-- project intro -->
+        <section class="project-description">
+
+            <div>
+
+                <h2>
+                    About the Project
+                </h2>
+
+                <p>
+                    Light Switch is a small interactive JavaScript exercise
+                    created during my Web Applications course.
+                </p>
+
+                <p>
+                    The goal was to create a page with a light bulb and a
+                    button. When the button is clicked, the image changes
+                    between an illuminated and a switched-off light bulb.
+                </p>
+
+                <p>
+                    At the same time, the button text changes depending on
+                    the current state of the light. As an additional feature,
+                    the background colour changes slowly when the light is
+                    switched on or off.
+                </p>
+
+                <blockquote>
+                    “A simple interaction to understand how JavaScript can
+                    change a website dynamically.”
+                </blockquote>
+
+            </div>
+
+
+            <div>
+
+                <h2>
+                    Project Information
+                </h2>
+
+                <p>
+                    <strong>Course</strong><br>
+                    Web Applications
+                </p>
+
+                <p>
+                    <strong>Exercise</strong><br>
+                    WA10 · Exercise 4
+                </p>
+
+                <p>
+                    <strong>Role</strong><br>
+                    Web Design & Development
+                </p>
+
+                <p>
+                    <strong>Tools</strong><br>
+                    HTML · CSS · JavaScript
+                </p>
+
+                <p>
+                    <strong>Year</strong><br>
+                    2026
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- interactive demo -->
+        <section class="javascript-demo">
+
+            <div class="demo-intro">
+
+                <p class="eyebrow">
+                    Interactive Demo
+                </p>
+
+                <h2>
+                    Try the Light Switch
+                </h2>
+
+                <p>
+                    Click the button to switch the light on and off.
+                </p>
+
+            </div>
+
+
+            <div id="light-demo" class="light-demo">
+
+                <img
+                    id="light-bulb"
+                    src="https://i.postimg.cc/KjK1wL3c/bulb-off.png"
+                    alt="Light bulb"
+                >
+
+                <p id="light-status">
+                    The light is currently off.
+                </p>
+
+                <button id="light-button">
+                    Turn on
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- what I learned -->
+        <section class="about-columns">
+
+            <div>
+
+                <p class="eyebrow">
+                    JavaScript
+                </p>
+
+                <h2>
+                    What I Learned
+                </h2>
+
+                <p>
+                    This exercise introduced me to JavaScript events and
+                    DOM manipulation. I learned how to select elements from
+                    an HTML page and change their content and properties.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p class="eyebrow">
+                    Main Concepts
+                </p>
+
+                <h2>
+                    Technical Focus
+                </h2>
+
+                <p>
+                    Event Listener<br>
+                    DOM Manipulation<br>
+                    If / Else Conditions<br>
+                    Changing Image Sources<br>
+                    Changing Text Content<br>
+                    Changing CSS Styles
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- navigation -->
+        <div class="project-navigation">
+
+            <a href="project-lucas.html">
+                ← Previous Project
+            </a>
+
+            <a href="work.html">
+                All Projects
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            ALEXANDER JÜTTING
+        </p>
+
+        <p>
+            © 2026
+        </p>
+
+    </footer>
+
+
+    <!-- javascript -->
+    <script>
+
+        let bulb = document.getElementById("light-bulb");
+        let button = document.getElementById("light-button");
+        let statusText = document.getElementById("light-status");
+        let demo = document.getElementById("light-demo");
+
+        let lightIsOn = false;
+
+
+        function changeLight() {
+
+            if (lightIsOn == false) {
+
+                bulb.src = "https://i.postimg.cc/6QyTynzr/bulb-on.png";
+
+                button.innerHTML = "Turn off";
+
+                statusText.innerHTML = "The light is currently on.";
+
+                demo.style.backgroundColor = "#f4d9a6";
+
+                lightIsOn = true;
+
+            } else {
+
+                bulb.src = "https://i.postimg.cc/KjK1wL3c/bulb-off.png";
+
+                button.innerHTML = "Turn on";
+
+                statusText.innerHTML = "The light is currently off.";
+
+                demo.style.backgroundColor = "#171717";
+
+                lightIsOn = false;
+
+            }
+
+        }
+
+
+        button.addEventListener("click", changeLight);
+
+    </script>
+
+</body>
+
+</html>
